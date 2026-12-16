@@ -1,0 +1,87 @@
+{
+  "ref": "D09 T01 \u00a76",
+  "title": "Exceptions, RTTI and emulated TLS",
+  "implementation_sha": "027136d296ed9dc32c5f44c4db3d033b43b46b4d",
+  "date": "2026-12-01",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/09-platform/D09-T01-s6.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "bosun run -- python3 tools/build.py (180 tests in 575.258s, OK, skipped=18) + post-66e554e check_parts, build.py --no-test, CxxExceptionsTlsRtti 3/3 OK on Windows (25.989s), tools/site/build.py --check, tools/winvm/live.py --check (no live pass is owed)"
+  ],
+  "completion": {
+    "report": "docs/reviews/09-platform/D09-T01-s6.md",
+    "verdict": "reconciled",
+    "candidate": "027136d296ed9dc32c5f44c4db3d033b43b46b4d",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/09-platform/D09-T01-s6.md",
+    "candidate": "b6531fa2c561e2be1be852f566796d53931a2cc4",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "b6531fa2c561e2be1be852f566796d53931a2cc4",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 4,
+  "pass_cap": 33
+}

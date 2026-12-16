@@ -1,0 +1,94 @@
+{
+  "ref": "D09 T02 \u00a72",
+  "title": "Opaque `astra_window` type",
+  "implementation_sha": "b743b24d11e254c6c63231ff80cefa04c1f6ea63",
+  "date": "2026-12-02",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/09-platform/D09-T02-s2.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "bosun run -- python3 tools/build.py: Ran 220 tests in 1215.543s, OK (skipped=18)",
+    "python3 tools/winvm/live.py: Ran 7 tests in 161.001s, OK (passed in 249 s)",
+    "python3 tools/winvm/live.py --check: no live pass is owed",
+    "python3 tools/site/build.py --check: 63 pages, 76 files, 5 examples: nothing has drifted",
+    "python3 -m unittest tests.test_boundary -v: Ran 6 tests in 13.536s, OK",
+    "Windows python.exe test_boundary.py: Ran 6 tests in 23.665s, OK"
+  ],
+  "completion": {
+    "report": "docs/reviews/09-platform/D09-T02-s2.md",
+    "verdict": "filed",
+    "candidate": "b743b24d11e254c6c63231ff80cefa04c1f6ea63",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": [
+      "D09 T02 \u00a715"
+    ]
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/09-platform/D09-T02-s2.md",
+    "candidate": "d552a5ed93b848f8a3c14a9c91f5987392016599",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "d552a5ed93b848f8a3c14a9c91f5987392016599",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 4,
+  "pass_cap": 33
+}

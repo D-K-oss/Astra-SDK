@@ -1,0 +1,88 @@
+{
+  "ref": "D01 T02 \u00a76",
+  "title": "Icon set",
+  "implementation_sha": "71fce24d68be91df2655919a89d00c292ffdbbb9",
+  "date": "2026-12-11",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/01-interface/D01-T02-s6.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "bosun run -- python3 tools/build.py (284 tests; 3 post-proof fixes in 8c109e1+93baa18 verified by targeted reruns of test_site + test_ui + test-path + test-icons)",
+    "Build 48765347653 5/5 green (ubuntu-latest 1/2+2/2, windows-latest 1/2+2/2, live) on descendant 93baa18"
+  ],
+  "completion": {
+    "report": "docs/reviews/01-interface/D01-T02-s6.md",
+    "verdict": "reconciled",
+    "candidate": "71fce24d68be91df2655919a89d00c292ffdbbb9",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/01-interface/D01-T02-s6.md",
+    "candidate": "cf22d2f6b000c61ac003e43fd1034904214285b0",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "cf22d2f6b000c61ac003e43fd1034904214285b0",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 4,
+  "pass_cap": 33
+}

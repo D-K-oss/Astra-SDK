@@ -1,0 +1,87 @@
+{
+  "ref": "D09 T01 \u00a79",
+  "title": "C++ proof sample",
+  "implementation_sha": "62b78906094b3cd020c2ffa72a49615a278e8d57",
+  "date": "2026-12-01",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/09-platform/D09-T01-s9.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "bosun run -- python3 tools/build.py (188 tests in 807.713s, OK, skipped=18: 170 passed, 18 skipped, 0 failed) + post-285936d CxxProofSample 2/2 OK on Windows (53.008s), tools/site/build.py --check (63 pages, 76 files, 5 examples, nothing drifted), tools/winvm/live.py --check (no live pass is owed)"
+  ],
+  "completion": {
+    "report": "docs/reviews/09-platform/D09-T01-s9.md",
+    "verdict": "reconciled",
+    "candidate": "62b78906094b3cd020c2ffa72a49615a278e8d57",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/09-platform/D09-T01-s9.md",
+    "candidate": "6ce12db959c0c861b168165a863f49ee1c33e9b9",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "6ce12db959c0c861b168165a863f49ee1c33e9b9",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 4,
+  "pass_cap": 33
+}

@@ -1,0 +1,87 @@
+{
+  "ref": "D09 T01 \u00a77",
+  "title": "Constructors, destructors and `atexit`",
+  "implementation_sha": "eecadc33e2a292856790216c4babe2fddbc7d485",
+  "date": "2026-12-01",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/09-platform/D09-T01-s7.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "bosun run -- python3 tools/build.py (183 tests in 818.048s, OK, skipped=18) + post-042804b CxxLifecycle 3/3 OK on Windows (51.933s), tools/site/build.py --check (63 pages, 76 files, 5 examples, nothing drifted), tools/winvm/live.py --check (no live pass is owed)"
+  ],
+  "completion": {
+    "report": "docs/reviews/09-platform/D09-T01-s7.md",
+    "verdict": "reconciled",
+    "candidate": "eecadc33e2a292856790216c4babe2fddbc7d485",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/09-platform/D09-T01-s7.md",
+    "candidate": "546327ec70842fb66e28433a6109ea61ac157846",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "546327ec70842fb66e28433a6109ea61ac157846",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 6,
+  "pass_cap": 33
+}

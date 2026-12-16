@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.ttf binary
+*.z binary
+
+# The agent kits are not this project's code: GitHub leaves them out of its statistics.
+scripts/** linguist-vendored
+tools/vendor/** linguist-vendored
+.agents/** linguist-vendored
+.claude/** linguist-vendored
+.codex/** linguist-vendored

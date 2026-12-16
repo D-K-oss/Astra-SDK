@@ -1,0 +1,87 @@
+{
+  "ref": "D01 T02 \u00a72",
+  "title": "Glyph cache",
+  "implementation_sha": "1a778613b3eb393a2830a48d0f2b785e7b972d7a",
+  "date": "2026-12-10",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/01-interface/D01-T02-s2.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "Full WSL proof bosun run -- python3 tools/build.py 280/280 OK and GitHub Actions Build 48578852848 5/5 GREEN on 9bb8dd5 plus targeted GlyphCacheTest 2/2 OK on 1a77861"
+  ],
+  "completion": {
+    "report": "docs/reviews/01-interface/D01-T02-s2.md",
+    "verdict": "reconciled",
+    "candidate": "1a778613b3eb393a2830a48d0f2b785e7b972d7a",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/01-interface/D01-T02-s2.md",
+    "candidate": "126020f84cdd34766572bf9372d697bbe1a27fcd",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "126020f84cdd34766572bf9372d697bbe1a27fcd",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 4,
+  "pass_cap": 33
+}

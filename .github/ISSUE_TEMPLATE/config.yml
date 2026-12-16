@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/D-K-oss/AstraSDK/discussions
+    about: Ask, or talk an idea through, in Discussions
+  - name: The operating system
+    url: https://github.com/D-K-oss/Astra-OS/issues
+    about: A problem of Astra-OS itself belongs there
+  - name: Security
+    url: https://github.com/D-K-oss/AstraSDK/security/advisories/new
+    about: Report a security problem privately

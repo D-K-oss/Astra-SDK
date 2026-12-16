@@ -1,0 +1,37 @@
+name: Icons
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "icons/**"
+      - "tools/check_icons.py"
+      - ".github/workflows/icons.yml"
+  pull_request:
+    paths:
+      - "icons/**"
+      - "tools/check_icons.py"
+      - ".github/workflows/icons.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: icons-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install icon gate dependencies
+        run: python3 -m pip install --disable-pip-version-check resvg-py pillow
+      - name: Check Astra Symbols pixel gates and review verdicts
+        run: |
+          python3 icons/source/run.py check all
+          python3 tools/check_icons.py

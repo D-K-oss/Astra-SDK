@@ -1,0 +1,88 @@
+{
+  "ref": "D07 T01 \u00a71",
+  "title": "Several windows and pop-up windows",
+  "implementation_sha": "77ad08e7ef6cb7bf1b66c729b97982a0613057b5",
+  "date": "2026-12-11",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/07-windows/D07-T01-s1.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "WSL full proof (bosun run -- python3 tools/build.py: 284/285; 1 failure test_c_samples_import_tables_unchanged fixed in 5451afe) + targeted rerun (test_c_samples_import_tables_unchanged, OpaqueWindowBoundary.test_multi_window_popups_errors_frame_and_icons, TiersReader.test_unknown_tier_refused_and_resolved_never_imported: 3/3 ok) + tools/site/build.py --check (76 pages, 89 files, 6 examples)",
+    "GitHub Actions Build 48852202543 on 35e0f32 (5/5 green: live, ubuntu-latest 1/2 & 2/2, windows-latest 1/2 & 2/2)"
+  ],
+  "completion": {
+    "report": "docs/reviews/07-windows/D07-T01-s1.md",
+    "verdict": "reconciled",
+    "candidate": "77ad08e7ef6cb7bf1b66c729b97982a0613057b5",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/07-windows/D07-T01-s1.md",
+    "candidate": "ec93611ff25edfd9a3ed6759f1d4c9557ea2e311",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "ec93611ff25edfd9a3ed6759f1d4c9557ea2e311",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 6,
+  "pass_cap": 33
+}

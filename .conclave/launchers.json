@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "title": "Astra SDK",
+  "icon": "brand/png/icon-256.png",
+  "agents": ["claude"],
+  "skip_permissions": false,
+  "links": []
+}

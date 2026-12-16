@@ -1,0 +1,90 @@
+{
+  "ref": "D09 T02 \u00a717",
+  "title": "Skip foreign-repo bosun jobs in heartbeat-still",
+  "implementation_sha": "89a3fe6fecb9a7b87c4529e288b87cb7c01020f0",
+  "date": "2026-12-13",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/09-platform/D09-T02-s17.md",
+      "verdict": "clean"
+    }
+  ],
+  "checks": [
+    "python3 -m unittest scripts.tests.test_campaign_guard -v -> Ran 10 tests in 2.238s, OK. Both new tests failed before the fix. Returning early instead of continuing failed the mixed case.",
+    "bosun run -- python3 tools/build.py -> Ran 294 tests in 3493.560s, FAILED (failures=1, skipped=35), broadcast_as_signal timeout. python3 -B -m unittest -v tests.test_thread scripts.tests.test_campaign_guard -> Ran 15 tests in 55.701s, OK.",
+    "python3 scripts/todo-graph.py validate -> valid: 251 sections",
+    "build.yml https://github.com/D-K-oss/AstraSDK/actions/runs/49074190465 -> ubuntu-latest 1/2 and 2/2, windows-latest 1/2 and 2/2, live all success for 89a3fe6fecb9a7b87c4529e288b87cb7c01020f0"
+  ],
+  "completion": {
+    "report": "docs/reviews/09-platform/D09-T02-s17.md",
+    "verdict": "complete",
+    "candidate": "89a3fe6fecb9a7b87c4529e288b87cb7c01020f0",
+    "reviewer": "astra",
+    "model": "gpt-6.3-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/09-platform/D09-T02-s17.md",
+    "candidate": "9ca5c2614a96f64780f718dfeede27a3b7e7e2ec",
+    "reviewer": "astra",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "9ca5c2614a96f64780f718dfeede27a3b7e7e2ec",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 3,
+  "pass_cap": 33
+}

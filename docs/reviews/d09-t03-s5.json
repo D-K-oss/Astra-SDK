@@ -1,0 +1,87 @@
+{
+  "ref": "D09 T03 \u00a75",
+  "title": "The `gpu` part and its run-time loading",
+  "implementation_sha": "4929000a3aaa384e431fb3c5fa5cbf265e999dac",
+  "date": "2026-12-08",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/09-platform/D09-T03-s5.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "bosun run -- python3 tools/build.py (c4f7a9e) + targeted reruns (3f85df7, 141997b, 4929000, f786ea8 dxgi-before-d3d11 CI fix) + CI Build 47982619439 on f786ea8 (ubuntu-latest 147195301106 + windows-latest 147195301064) + Site 47982619350 -> all green, tests.test_gpu 3/3 OK (0 skipped)"
+  ],
+  "completion": {
+    "report": "docs/reviews/09-platform/D09-T03-s5.md",
+    "verdict": "reconciled",
+    "candidate": "4929000a3aaa384e431fb3c5fa5cbf265e999dac",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/09-platform/D09-T03-s5.md",
+    "candidate": "5479dce26050a0099faa0e556694f427e9448a7d",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "5479dce26050a0099faa0e556694f427e9448a7d",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 7,
+  "pass_cap": 33
+}

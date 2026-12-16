@@ -1,0 +1,89 @@
+{
+  "ref": "D01 T02 \u00a73",
+  "title": "Line, word and grapheme breaking",
+  "implementation_sha": "9bb8dd59e6c5ca98eb00c230820d594d5c132529",
+  "date": "2026-12-10",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/01-interface/D01-T02-s3.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "Full WSL proof bosun run -- python3 tools/build.py 280/280 OK and GitHub Actions Build 48578852848 5/5 GREEN (live 16/16 job 149266887871, ubuntu-latest 1/2 & 2/2, windows-latest 1/2 & 2/2)"
+  ],
+  "completion": {
+    "report": "docs/reviews/01-interface/D01-T02-s3.md",
+    "verdict": "filed",
+    "candidate": "9bb8dd59e6c5ca98eb00c230820d594d5c132529",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": [
+      "D01 T01 \u00a721"
+    ]
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/01-interface/D01-T02-s3.md",
+    "candidate": "abc849c8802db7cb3c25595cac3b01b56cdffd9c",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "abc849c8802db7cb3c25595cac3b01b56cdffd9c",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 7,
+  "pass_cap": 33
+}

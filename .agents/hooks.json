@@ -1,0 +1,27 @@
+{
+  "campaign-guard": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ../scripts/campaign_guard.py stop-hook || python ../scripts/campaign_guard.py stop-hook",
+        "timeout": 60
+      }
+    ]
+  },
+  "helio-inbox": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 ../scripts/lyen_agy_hook.py || python ../scripts/lyen_agy_hook.py",
+        "timeout": 5
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 ../scripts/lyen_agy_hook.py || python ../scripts/lyen_agy_hook.py",
+        "timeout": 5
+      }
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "ref": "D09 T02 \u00a716",
+  "title": "Header-check walk order regression",
+  "implementation_sha": "62bede0b1b099985178075cebd9703ef7bb85e4d",
+  "date": "2026-12-13",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/09-platform/D09-T02-s16.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "python3 -m unittest tests.test_parts.ExportedHeaderCheck -> Ran 4 tests in 214.314s, OK. Mutations forcing inner first, inner last and sorted keys each failed.",
+    "bosun run -- python3 tools/build.py -> Ran 294 tests, FAILED (failures=2, skipped=35), WSL UtilAcceptVsock timeout on both launches. python3 -B -m unittest -v tests.test_parts tests.test_ui -> Ran 92 tests in 898.416s, OK (skipped=1).",
+    "python3 scripts/todo-graph.py validate -> valid: 251 sections",
+    "build.yml https://github.com/D-K-oss/AstraSDK/actions/runs/49053436324 -> ubuntu-latest 1/2 and 2/2, windows-latest 1/2 and 2/2, live all success for 62bede0b1b099985178075cebd9703ef7bb85e4d"
+  ],
+  "completion": {
+    "report": "docs/reviews/09-platform/D09-T02-s16.md",
+    "verdict": "complete",
+    "candidate": "62bede0b1b099985178075cebd9703ef7bb85e4d",
+    "reviewer": "astra",
+    "model": "gpt-6.3-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/09-platform/D09-T02-s16.md",
+    "candidate": "66282da5a5e7258624965413ae75e6bd94172ffc",
+    "reviewer": "astra",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "66282da5a5e7258624965413ae75e6bd94172ffc",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 3,
+  "pass_cap": 33
+}

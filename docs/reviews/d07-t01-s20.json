@@ -1,0 +1,89 @@
+{
+  "ref": "D07 T01 \u00a720",
+  "title": "Streaming file reader with sharing-violation status",
+  "implementation_sha": "c60249eedf635f0fc544d5f5c5b9d130c656b4bd",
+  "date": "2026-12-07",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/07-windows/D07-T01-s20.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "bosun run -- python3 tools/build.py (95f8b93: header_check 47 headers ok; 239 tests OK, skipped=24); python3 tools/prove.py . (95f8b93: Linux 26 OK; Windows 239 OK, skipped=61, proved on Windows); python3 -m unittest scripts.tests.test_campaign_guard (c60249e: 8 tests OK); python3 tools/site/build.py --check (64 pages, 77 files, 6 examples ok); CI Build 47888216279 (ubuntu-latest + windows-latest) & Site 47888216160 green on c60249e"
+  ],
+  "completion": {
+    "report": "docs/reviews/07-windows/D07-T01-s20.md",
+    "verdict": "filed",
+    "candidate": "c60249eedf635f0fc544d5f5c5b9d130c656b4bd",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": [
+      "D09 T02 \u00a717"
+    ]
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/07-windows/D07-T01-s20.md",
+    "candidate": "ff2ba560a6394109c064d75ad7c57bef18b92fad",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "ff2ba560a6394109c064d75ad7c57bef18b92fad",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 7,
+  "pass_cap": 33
+}

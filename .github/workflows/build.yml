@@ -1,0 +1,238 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            tools: ~\AppData\Local\AstraSDK
+            shard: "1/2"
+          - os: windows-latest
+            tools: ~\AppData\Local\AstraSDK
+            shard: "2/2"
+          - os: ubuntu-latest
+            tools: ~/.cache/astra-sdk
+            shard: "1/2"
+          - os: ubuntu-latest
+            tools: ~/.cache/astra-sdk
+            shard: "2/2"
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120  # the full suite runs about 80 minutes; 30 cancelled every run from 2026-12-02
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # test_site.py clones local history for stamped receipts and page freshness
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install pinned Python test dependencies
+        run: python -m pip install --disable-pip-version-check "pillow==13.0.0" "resvg-py==0.5.0"
+      - uses: actions/cache@v6
+        with:
+          path: ${{ matrix.tools }}
+          key: tools-${{ matrix.os }}-${{ hashFiles('toolchain.json') }}
+      - name: Install the pinned toolchain
+        run: |
+          python tools/bootstrap.py
+          python tools/bootstrap.py --check
+      - name: Cache pinned WinUI sources
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/astra-sdk/winui
+          key: winui-${{ hashFiles('tools/winui/pin.json') }}
+      - name: Fetch pinned WinUI sparse checkout
+        shell: bash
+        run: |
+          python - <<'EOF'
+          import json, shutil, subprocess
+          from pathlib import Path
+          pin = json.loads(Path("tools/winui/pin.json").read_text(encoding="utf-8"))
+          dst = Path.home() / ".cache/astra-sdk/winui"
+          head = None
+          if (dst / ".git").exists():
+              res = subprocess.run(["git", "-C", str(dst), "rev-parse", "HEAD"], capture_output=True, text=True)
+              if res.returncode == 0:
+                  head = res.stdout.strip()
+          if head != pin["commit"]:
+              if dst.exists():
+                  shutil.rmtree(dst)
+              dst.parent.mkdir(parents=True, exist_ok=True)
+              subprocess.run(["git", "init", str(dst)], check=True)
+              subprocess.run(["git", "-C", str(dst), "remote", "add", "origin", pin["repository"]], check=True)
+              subprocess.run(["git", "-C", str(dst), "sparse-checkout", "init", "--cone"], check=True)
+              subprocess.run(["git", "-C", str(dst), "sparse-checkout", "set", "controls/dev/CommonStyles", "dxaml/xcp/dxaml/themes"], check=True)
+              subprocess.run(["git", "-C", str(dst), "fetch", "--filter=blob:none", "--depth", "1", "origin", pin["commit"]], check=True)
+              subprocess.run(["git", "-C", str(dst), "checkout", pin["commit"]], check=True)
+          EOF
+      - name: Cache pinned WinUI NuGet package
+        uses: actions/cache@v6
+        with:
+          path: ~/.nuget/packages/microsoft.windowsappsdk.winui
+          key: winui-nuget-${{ hashFiles('reference/packages.lock.json') }}
+      - name: Fetch pinned WinUI NuGet package
+        shell: bash
+        run: |
+          python - <<'EOF'
+          import hashlib, json, urllib.request, zipfile
+          from pathlib import Path
+          lock = json.loads(Path("reference/packages.lock.json").read_text(encoding="utf-8"))
+          pkg = json.loads(Path("reference/package.json").read_text(encoding="utf-8"))
+          deps = next(iter(lock["dependencies"].values()))
+          info = deps["Microsoft.WindowsAppSDK.WinUI"]
+          ver = info["resolved"]
+          if ver != pkg["winui_component"]["version"]:
+              raise SystemExit(f"WinUI version mismatch: lock={ver} != package.json={pkg['winui_component']['version']}")
+          want_gx_sha256 = pkg["generic_xaml_sha256"]
+          dst = Path.home() / ".nuget/packages/microsoft.windowsappsdk.winui" / ver
+          dll = dst / "runtimes-framework/win-x64/native/Microsoft.ui.xaml.dll"
+          gx = dst / "lib/native/Microsoft.UI/Themes/generic.xaml"
+          if not (dll.is_file() and gx.is_file()):
+              url = f"https://api.nuget.org/v3-flatcontainer/microsoft.windowsappsdk.winui/{ver}/microsoft.windowsappsdk.winui.{ver}.nupkg"
+              dst.mkdir(parents=True, exist_ok=True)
+              nupkg = dst / f"microsoft.windowsappsdk.winui.{ver}.nupkg"
+              urllib.request.urlretrieve(url, nupkg)
+              try:
+                  with zipfile.ZipFile(nupkg) as zf:
+                      for member in ("runtimes-framework/win-x64/native/Microsoft.ui.xaml.dll", "lib/native/Microsoft.UI/Themes/generic.xaml"):
+                          zf.extract(member, dst)
+              finally:
+                  nupkg.unlink(missing_ok=True)
+              got_gx_sha256 = hashlib.sha256(gx.read_bytes()).hexdigest()
+              if got_gx_sha256 != want_gx_sha256:
+                  gx.unlink(missing_ok=True)
+                  dll.unlink(missing_ok=True)
+                  raise SystemExit(f"generic.xaml sha256 mismatch: {got_gx_sha256} != {want_gx_sha256}")
+          EOF
+      - name: Build and test
+        env:
+          ASTRA_LIVE_CLIPBOARD: ${{ runner.os == 'Windows' && '1' || '0' }}
+        run: python tools/build.py --shard ${{ matrix.shard }}
+      - name: Work list
+        run: |
+          python scripts/todo-graph.py validate --all
+          python scripts/todo-graph.py plan --check
+
+  live:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Install pinned Python test dependencies
+        run: python -m pip install --disable-pip-version-check "pillow==13.0.0" "resvg-py==0.5.0"
+      - uses: actions/cache@v6
+        with:
+          path: ~\AppData\Local\AstraSDK
+          key: tools-windows-latest-${{ hashFiles('toolchain.json') }}
+      - name: Install the pinned toolchain
+        run: |
+          python tools/bootstrap.py
+          python tools/bootstrap.py --check
+      - name: Cache pinned WinUI NuGet package
+        uses: actions/cache@v6
+        with:
+          path: ~/.nuget/packages/microsoft.windowsappsdk.winui
+          key: winui-nuget-${{ hashFiles('reference/packages.lock.json') }}
+      - name: Fetch pinned WinUI NuGet package
+        shell: bash
+        run: |
+          python - <<'EOF'
+          import hashlib, json, urllib.request, zipfile
+          from pathlib import Path
+          lock = json.loads(Path("reference/packages.lock.json").read_text(encoding="utf-8"))
+          pkg = json.loads(Path("reference/package.json").read_text(encoding="utf-8"))
+          deps = next(iter(lock["dependencies"].values()))
+          info = deps["Microsoft.WindowsAppSDK.WinUI"]
+          ver = info["resolved"]
+          if ver != pkg["winui_component"]["version"]:
+              raise SystemExit(f"WinUI version mismatch: lock={ver} != package.json={pkg['winui_component']['version']}")
+          want_gx_sha256 = pkg["generic_xaml_sha256"]
+          dst = Path.home() / ".nuget/packages/microsoft.windowsappsdk.winui" / ver
+          dll = dst / "runtimes-framework/win-x64/native/Microsoft.ui.xaml.dll"
+          gx = dst / "lib/native/Microsoft.UI/Themes/generic.xaml"
+          if not (dll.is_file() and gx.is_file()):
+              url = f"https://api.nuget.org/v3-flatcontainer/microsoft.windowsappsdk.winui/{ver}/microsoft.windowsappsdk.winui.{ver}.nupkg"
+              dst.mkdir(parents=True, exist_ok=True)
+              nupkg = dst / f"microsoft.windowsappsdk.winui.{ver}.nupkg"
+              urllib.request.urlretrieve(url, nupkg)
+              try:
+                  with zipfile.ZipFile(nupkg) as zf:
+                      for member in ("runtimes-framework/win-x64/native/Microsoft.ui.xaml.dll", "lib/native/Microsoft.UI/Themes/generic.xaml"):
+                          zf.extract(member, dst)
+              finally:
+                  nupkg.unlink(missing_ok=True)
+              got_gx_sha256 = hashlib.sha256(gx.read_bytes()).hexdigest()
+              if got_gx_sha256 != want_gx_sha256:
+                  gx.unlink(missing_ok=True)
+                  dll.unlink(missing_ok=True)
+                  raise SystemExit(f"generic.xaml sha256 mismatch: {got_gx_sha256} != {want_gx_sha256}")
+          EOF
+      - name: Build SDK binaries
+        run: python tools/build.py --no-test
+      - name: Install pinned open-source Inter font for live font checkpoint
+        shell: pwsh
+        run: |
+          $url = "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip"
+          $want = "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+          $zip = Join-Path $env:RUNNER_TEMP "Inter-4.1.zip"
+          Invoke-WebRequest -Uri $url -OutFile $zip
+          $got = (Get-FileHash -Algorithm SHA256 -Path $zip).Hash.ToLowerInvariant()
+          if ($got -ne $want) { throw "Inter-4.1.zip sha256 mismatch: $got != $want" }
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $archive = [System.IO.Compression.ZipFile]::OpenRead($zip)
+          try {
+              $entry = $archive.GetEntry("extras/ttf/Inter-Regular.ttf")
+              if ($null -eq $entry) { throw "missing extras/ttf/Inter-Regular.ttf in archive" }
+              $dst = Join-Path $env:WINDIR "Fonts\Inter-Regular.ttf"
+              [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $dst, $true)
+          } finally {
+              $archive.Dispose()
+              if (Test-Path $zip) { Remove-Item -Force $zip }
+          }
+          New-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts" -Name "Inter Regular (TrueType)" -Value "Inter-Regular.ttf" -PropertyType String -Force | Out-Null
+          Add-Type -TypeDefinition @"
+          using System.Runtime.InteropServices;
+          public static class WinFont {
+              [DllImport("gdi32.dll", CharSet = CharSet.Unicode)]
+              public static extern int AddFontResourceW(string lpFileName);
+          }
+          "@
+          $added = [WinFont]::AddFontResourceW((Join-Path $env:WINDIR "Fonts\Inter-Regular.ttf"))
+          Write-Host "AddFontResourceW(Inter-Regular.ttf) => $added"
+      - name: Enable client-area animations for WinUI VisualTransition tests
+        shell: pwsh
+        run: |
+          Add-Type -TypeDefinition @"
+          using System;
+          using System.Runtime.InteropServices;
+          public static class WinAnim {
+              [DllImport("user32.dll", SetLastError = true)]
+              public static extern bool SystemParametersInfo(uint uiAction, uint uiParam, IntPtr pvParam, uint fWinIni);
+          }
+          "@
+          $ok = [WinAnim]::SystemParametersInfo(0x1043, 0, [IntPtr]1, 0x03)
+          Write-Host "SPI_SETCLIENTAREAANIMATION(1) => $ok"
+      - name: Capture real WinUI, hold it against the store, and run the live tests
+        env:
+          ASTRA_DISPLAY: desktop
+          ASTRA_BUILD: build/windows
+        run: python reference/live_job.py

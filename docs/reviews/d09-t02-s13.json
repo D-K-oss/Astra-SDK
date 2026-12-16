@@ -1,0 +1,87 @@
+{
+  "ref": "D09 T02 \u00a713",
+  "title": "One effective tier for build and packaging",
+  "implementation_sha": "5d031005b1d4d006b99f1c845b21144c472b1eea",
+  "date": "2026-12-08",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/09-platform/D09-T02-s13.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "bosun run -- python3 tools/build.py (WSL 256 tests + targeted reruns EffectiveTier 2/2 OK, AppBuildTierMeasurement 3/3 OK, test_boundary+test_site 35/35 OK, test_touching_tools_tiers_py 1/1 OK); CI Build 48040836481 (windows-latest 147389418840, ubuntu-latest 147389419379, live 147389419383) and Site 48040836449 all green on b262690 (after D08 T01 s2 Windows _norm_graph_path fix)"
+  ],
+  "completion": {
+    "report": "docs/reviews/09-platform/D09-T02-s13.md",
+    "verdict": "reconciled",
+    "candidate": "5d031005b1d4d006b99f1c845b21144c472b1eea",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/09-platform/D09-T02-s13.md",
+    "candidate": "84b98eed01dc82cccc3aee0e4256767f5ec8eb16",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "84b98eed01dc82cccc3aee0e4256767f5ec8eb16",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 5,
+  "pass_cap": 33
+}

@@ -1,0 +1,89 @@
+{
+  "ref": "D01 T01 \u00a76",
+  "title": "Input, focus and the Windows layer",
+  "implementation_sha": "eb5ae0133513ce87a1a5d1ef9c4b01c0eb933445",
+  "date": "2026-12-10",
+  "reviews": [
+    {
+      "round": 5,
+      "report": "docs/reviews/01-interface/D01-T01-s6.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "CI build.yml run 48408644698 (ubuntu 148677975771/148677975821, windows 148677975663/148677975857, live 148677974893) + site.yml run 48408644882 GREEN on descendant d0e7828 (s6 code unchanged since eb5ae01); Hyper-V VM live suite 13/13 OK; local full proof fe2b34e (264/265 + e2e_path 9c26a42) + targeted tests 4/4 OK"
+  ],
+  "completion": {
+    "report": "docs/reviews/01-interface/D01-T01-s6.md",
+    "verdict": "filed",
+    "candidate": "eb5ae0133513ce87a1a5d1ef9c4b01c0eb933445",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": [
+      "D07 T01 \u00a710"
+    ]
+  },
+  "rounds_spent": 5,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/01-interface/D01-T01-s6.md",
+    "candidate": "c6b1e992df84be2ad6fe2264a16983474d941c4a",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "c6b1e992df84be2ad6fe2264a16983474d941c4a",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 8,
+  "pass_cap": 33
+}

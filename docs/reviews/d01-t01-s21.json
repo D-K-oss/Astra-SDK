@@ -1,0 +1,91 @@
+{
+  "ref": "D01 T01 \u00a721",
+  "title": "Transition and bench P3 polish",
+  "implementation_sha": "8e76ece7f1fe1359ae7f7a8450a6ba1a5373d0d6",
+  "date": "2026-12-13",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/01-interface/D01-T01-s21.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "python3 -m unittest tests.test_ui -k test_drawing_speed_budgets_parity_and_scroll -> Ran 2 tests in 37.275s, OK",
+    "bosun run -- python3 tools/build.py -> 295 tests, 35 skipped, one unstable fill failure (24.29%). python3 -m unittest tests.test_ui -> Ran 52 tests in 153.489s, OK (skipped=1)",
+    "COLUMNS=70 python3 -m unittest tests.test_ui.BenchmarkStability -> OK. Portable regression passed against 20dbccb and current tools/bench.py, each of three independent tolerance removals failed on both.",
+    "python3 tools/site/build.py --check -> 80 pages, 93 files, 6 examples: nothing has drifted",
+    "build.yml https://github.com/D-K-oss/AstraSDK/actions/runs/49107425770 -> 5/5 green at 8e76ece7f1fe1359ae7f7a8450a6ba1a5373d0d6 (ubuntu-latest 2/2, windows-latest 2/2, live)"
+  ],
+  "completion": {
+    "report": "docs/reviews/01-interface/D01-T01-s21.md",
+    "verdict": "complete",
+    "candidate": "8e76ece7f1fe1359ae7f7a8450a6ba1a5373d0d6",
+    "reviewer": "astra",
+    "model": "gpt-6.3-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/01-interface/D01-T01-s21.md",
+    "candidate": "d9857ad4f65e16622e8933098071de76f76cebc8",
+    "reviewer": "astra",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "d9857ad4f65e16622e8933098071de76f76cebc8",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 3,
+  "pass_cap": 33
+}

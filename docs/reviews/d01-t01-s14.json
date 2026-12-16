@@ -1,0 +1,88 @@
+{
+  "ref": "D01 T01 \u00a714",
+  "title": "Theme, accent and contrast changes while running",
+  "implementation_sha": "2d84766b2f4903d9f7a5dee045b1e4e4a69e11a4",
+  "date": "2026-12-11",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/01-interface/D01-T01-s14.md",
+      "verdict": "fixed"
+    }
+  ],
+  "checks": [
+    "Build 48793693495 5/5 green (live, ubuntu-latest 1/2+2/2, windows-latest 1/2+2/2) on exact commit 2d84766",
+    "local targeted test-resources + AccentAndResources + tools/check_parts.py + tools/site/build.py --check"
+  ],
+  "completion": {
+    "report": "docs/reviews/01-interface/D01-T01-s14.md",
+    "verdict": "reconciled",
+    "candidate": "2d84766b2f4903d9f7a5dee045b1e4e4a69e11a4",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "filed": []
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/01-interface/D01-T01-s14.md",
+    "candidate": "f05d74f5a9d092bdee73f9b6a9b4c44012729040",
+    "reviewer": "astra",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ]
+  },
+  "schedule_sha": "f05d74f5a9d092bdee73f9b6a9b4c44012729040",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 6,
+  "pass_cap": 33
+}
