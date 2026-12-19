@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
+   <img width="420" height="420" alt="Gemini_Generated_Image_e1edd6dc2cae3ab3" src="https://github.com/user-attachments/assets/6e291e97-6d2a-4e0a-b054-827360161a05" />
   <source media="(prefers-color-scheme: dark)" srcset="brand/banner-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="brand/banner-light.png">
-  <img alt="Astra SDK: one small C kit for Windows programs that Astra-OS will run too. Beside the name, a preview of Astra-OS UI and the code that draws its button." src="brand/banner-light.png" width="100%">
+ 
 </picture>
 
 <br>
